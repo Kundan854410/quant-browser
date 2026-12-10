@@ -57,9 +57,15 @@ const EMPTY_KEYS: Record<string, string> = {};
 
 /**
  * Presets: cloud endpoints that speak chat completions, added as OpenAI-compatible providers but listed and named as
- * providers of their own.
+ * providers of their own. A preset without a key page shows no "Get an API key" link.
  */
-const PRESETS: Array<{ id: string; label: string; baseUrl: string; keyUrl: string }> = [
+const PRESETS: Array<{ id: string; label: string; baseUrl: string; keyUrl?: string }> = [
+  {
+    // Quantrinity's endpoint. Its models (the Crust, Mantle and Core tiers) come from /v1/models with Test models.
+    id: 'quanti',
+    label: 'Quanti AI',
+    baseUrl: 'https://ai.quantrinity.in/v1',
+  },
   {
     id: 'xai',
     label: 'xAI Grok',

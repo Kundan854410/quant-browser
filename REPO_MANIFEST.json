@@ -1,0 +1,23 @@
+{
+  "name": "quant-browser",
+  "product": "QuantBrowser Agent",
+  "owner": "Quantrinity",
+  "repo": "quantrinitylab/quant-browser",
+  "license": "Apache-2.0",
+  "kind": "fork",
+  "upstreams": [
+    {
+      "name": "nanobrowser",
+      "repo": "nanobrowser/nanobrowser",
+      "license": "Apache-2.0",
+      "forkedAt": "09ffdf4"
+    }
+  ],
+  "ai": {
+    "provider": "Quanti AI",
+    "baseUrl": "https://ai.quantrinity.in/v1",
+    "tiers": ["quant-crust", "quant-mantle", "quant-core"],
+    "tiersDeployed": false
+  },
+  "notices": "NOTICES.txt"
+}

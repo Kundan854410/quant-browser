@@ -1,0 +1,30 @@
+# Quantrinity: checks that the fork keeps its licence and attribution files. ci.yml runs the upstream checks.
+name: Quant CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  attribution:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Licence, notices and manifest are present
+        run: |
+          set -euo pipefail
+          test -s LICENSE
+          grep -q 'Apache License' LICENSE
+          test -s NOTICES.txt
+          grep -q 'nanobrowser/nanobrowser' NOTICES.txt
+          node -e "const m=require('./REPO_MANIFEST.json'); if(!m.upstreams.some(u=>u.repo==='nanobrowser/nanobrowser'&&u.license==='Apache-2.0')) process.exit(1)"
